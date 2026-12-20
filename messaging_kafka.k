@@ -1,6 +1,6 @@
 namespace messaging_kafka;
 import std;
-import .internal.core;
+import .internal.messaging_kafka_core;
 
 struct PartitionConsumer {
     partition:      i64 = 0,
@@ -46,7 +46,7 @@ fn poll_records(st: PartitionConsumer&, max_records: i64) -> PollResult {
         return PollResult { ok: false, rc: 2, committed: st.committed, .. };
     }
     let avail = st.high_watermark - st.committed;
-    let take = core::min_i64(avail, max_records);
+    let take = messaging_kafka_core::min_i64(avail, max_records);
     st.pending_end = st.committed + take;
     return PollResult {
         ok:          true,
