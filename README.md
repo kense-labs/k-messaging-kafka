@@ -1,6 +1,6 @@
 # k-messaging-kafka
 
-K0563 · 分区日志客户端 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0563 · 分区日志客户端 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Kafka 分区日志消费者拉取与确认分离：按高水位与单批上限拉取记录，仅在显式确认成功后推进已提交位点。
 
@@ -11,7 +11,7 @@ Kafka 分区日志消费者拉取与确认分离：按高水位与单批上限�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import messaging_kafka;`：
 
 ```sh
-k add kense-labs/k-messaging-kafka --version "^0.1.0"
+k add kense-labs/k-messaging-kafka --version "^0.1.1"
 k lock
 k audit
 ```
