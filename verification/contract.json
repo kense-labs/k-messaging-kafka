@@ -1,0 +1,8 @@
+{
+  "scope": "Kafka 分区日志消费者拉取与确认分离：按高水位与单批上限拉取记录，仅在显式确认成功后推进已提交位点。",
+  "domain": "分区编号、已提交位点、高水位线、拉取上限与未确认挂起状态组合。",
+  "mutant": [
+    "st.pending_end > st.committed",
+    "st.pending_end >= st.committed"
+  ]
+}
