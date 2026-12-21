@@ -18,7 +18,7 @@ struct PollResult {
     committed:   i64  = 0,
 }
 
-fn new_consumer(partition: i64, committed: i64, high_watermark: i64) -> PartitionConsumer {
+inline fn new_consumer(partition: i64, committed: i64, high_watermark: i64) -> PartitionConsumer {
     return PartitionConsumer {
         partition:      partition,
         committed:      committed,
@@ -27,7 +27,7 @@ fn new_consumer(partition: i64, committed: i64, high_watermark: i64) -> Partitio
     };
 }
 
-fn kafka_diagnostic(rc: i64) -> const u8[:] {
+inline fn kafka_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_partition_or_batch_limit"; }
     if rc == 2 { return "unacknowledged_batch_pending"; }
@@ -35,7 +35,7 @@ fn kafka_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_kafka_error";
 }
 
-fn poll_records(st: PartitionConsumer&, max_records: i64) -> PollResult {
+inline fn poll_records(st: PartitionConsumer&, max_records: i64) -> PollResult {
     if st.partition < 0 || max_records < 1 {
         return PollResult { ok: false, rc: 1, committed: st.committed, .. };
     }
@@ -58,7 +58,7 @@ fn poll_records(st: PartitionConsumer&, max_records: i64) -> PollResult {
     };
 }
 
-fn ack_batch(st: PartitionConsumer&, ack_ok: bool) -> bool {
+inline fn ack_batch(st: PartitionConsumer&, ack_ok: bool) -> bool {
     if ack_ok {
         st.committed = st.pending_end;
         return true;
